@@ -54,6 +54,14 @@ modules:
         - btop
         - nvtop
         - radeontop
+        - lazygit
+        - android-tools
+        - btrfs-assistant
+        - smartmontools
+        - smartmontools-selinux
+        - yt-dlp
+        - ripgrep
+        - qpwgraph
         - umbriel
         - ddcutil
         - greetd
@@ -78,8 +86,6 @@ modules:
         install:
           - org.mozilla.firefox
           - io.gitlab.librewolf-community
-          - org.gtk.Gtk3theme.adw-gtk3-dark
-          - org.gtk.Gtk3theme.adw-gtk3
           - io.github.forkgram.tdesktop
           - org.libreoffice.LibreOffice
           - org.qbittorrent.qBittorrent
@@ -87,9 +93,9 @@ modules:
           - org.keepassxc.KeePassXC
           - dev.lapce.lapce
           - org.strawberrymusicplayer.strawberry
-          - io.podman_desktop.PodmanDesktop
           - org.kde.kolourpaint
           - com.github.qarmin.czkawka
+          - io.github.Qalculate.qalculate-qt
 
   - type: fonts
     fonts:
