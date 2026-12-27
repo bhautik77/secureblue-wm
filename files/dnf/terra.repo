@@ -1,0 +1,44 @@
+# Fyra Labs' Terra repository, used at build time for the packages Fedora
+# does not carry: noctalia-greeter, noctalia, umbriel
+# It also supplies the nightly builds
+# of Umbriel (Noctalia's compositor, with its portal backend) and of the
+# Noctalia shell itself, which Fedora has only as a stable release.
+#
+# Three deliberate restrictions:
+#
+#   includepkgs  Terra ships ~5000 packages, many of them newer rebuilds of
+#                things Fedora already provides. Limiting it to these
+#                means it cannot silently win a version comparison against a
+#                Fedora package. The greeter's only non-Fedora-satisfiable
+#                dependencies are dbus, greetd and wlroots >= 0.20, all of
+#                which are in Fedora 44; starship needs only glibc; luciole
+#                needs gvfs, tomlplusplus and the usual Wayland/Pango/
+#                GdkPixbuf libraries, all from Fedora. The stable
+#                `luciole` is listed by exact name, so `luciole-nightly`
+#                stays excluded. umbriel-nightly needs wlroots 0.20,
+#                libeis, libdisplay-info and xwayland-satellite from
+#                Fedora, plus xdg-desktop-portal-umbriel-nightly from
+#                here. noctalia-nightly replaces Fedora's `noctalia`
+#                (the two conflict); Terra's own stale `noctalia` and
+#                `noctalia-legacy` stay excluded.
+#   priority     Belt and braces: even inside includepkgs, Fedora wins ties.
+#   releasever   Hardcoded rather than $releasever. The secureblue base does
+#                not necessarily report the version this image is built for.
+#                Keep this in sync with `image-version` in recipes/recipe.yml.
+#
+# `cleanup: true` in the recipe removes this repo from the finished image, so
+# it is not left behind as a trusted package source for runtime
+# `rpm-ostree install`.
+[terra]
+name=Terra 45
+baseurl=https://repos.fyralabs.com/terra45
+type=rpm
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://repos.fyralabs.com/terra45/key.asc
+enabled=1
+enabled_metadata=1
+metadata_expire=4h
+skip_if_unavailable=False
+includepkgs=noctalia-greeter umbriel xdg-desktop-portal-umbriel noctalia
+priority=200

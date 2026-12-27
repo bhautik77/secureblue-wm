@@ -24,22 +24,46 @@ modules:
       # runtime `rpm-ostree install`. Set to false if you want to layer
       # packages from it on a running system.
       cleanup: true
-      copr:
-        - atim/starship
+      files:
+        # mullvad vpn repo
+        - https://repository.mullvad.net/rpm/stable/mullvad.repo
+        
+        # files/dnf/terra.repo. Fyra Labs' Terra, restricted with
+        # `includepkgs=` so it cannot shadow anything Fedora ships -- see the
+        # comments in that file. It is here for the packages Fedora does not
+        # carry: noctalia-greeter, noctalia, umbriel
+        - terra.repo
+      keys:
+        # Required, not optional. `gpgkey=` in the .repo file only tells dnf
+        # where the key lives; on an interactive system dnf would offer to
+        # import it, but this build is non-interactive, so nothing would.
+        # This list is what actually runs `rpm --import`, and without it both
+        # `gpgcheck` and `repo_gpgcheck` fail with no key to verify against.
+        # Must stay in sync with `gpgkey=` in terra.repo, release included.
+        - https://repos.fyralabs.com/terra45/key.asc
+
+    
     install:
       # Weak deps are off, so anything actually needed is listed
       # explicitly. xwayland-satellite now arrives anyway, as a hard
       # dependency of umbriel-nightly; both compositor configs switch X11 off.
       install-weak-deps: false
       packages:
-        - noctalia
+        - vifm
+        - nnn
+        - btop
+        - nvtop
+        - radeontop
         - umbriel
         - ddcutil
-        - upower
         - greetd
         - greetd-selinux
-        - foot
-        - 7zip
+        - tuigreet
+        - mpv
+        - calibre
+        - syncthing
+        - mullvad-vpn
+
     # remove:
       # packages:
         # example: removing firefox (in favor of the flatpak)
@@ -50,18 +74,28 @@ modules:
   - type: default-flatpaks
     configurations:
       - notify: true # Send notification after install/uninstall is finished (true/false)
-        scope: system
-        # If no repo information is specified, Flathub will be used by default
-        install: # system flatpaks we want all users to have and not remove
-          - com.github.tchx84.Flatseal
-          
       - scope: user # Also add Flathub user repo
         install:
           - org.mozilla.firefox
-          - org.gnome.Loupe
-          - com.github.tchx84.Flatseal
+          - io.gitlab.librewolf-community
           - org.gtk.Gtk3theme.adw-gtk3-dark
           - org.gtk.Gtk3theme.adw-gtk3
+          - io.github.forkgram.tdesktop
+          - org.libreoffice.LibreOffice
+          - org.qbittorrent.qBittorrent
+          - org.kde.filelight
+          - org.keepassxc.KeePassXC
+          - dev.lapce.lapce
+          - org.strawberrymusicplayer.strawberry
+          - io.podman_desktop.PodmanDesktop
+          - org.kde.kolourpaint
+          - com.github.qarmin.czkawka
+
+  - type: fonts
+    fonts:
+      nerd-fonts:
+        - CodeNewRoman
+        - NerdFontsSymbolsOnly
 
   - type: systemd
     system:
