@@ -6,7 +6,7 @@ name: secureblue-wm
 description: This is my personal secureblue image with window manager.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/secureblue/sericea-main-hardened
+base-image: ghcr.io/secureblue/sericea-nvidia-open-hardened
 image-version: latest # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
