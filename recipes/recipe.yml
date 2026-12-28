@@ -63,6 +63,8 @@ modules:
         - ripgrep
         - qpwgraph
         - umbriel
+        - xdg-desktop-portal-umbriel
+        - noctalia
         - ddcutil
         - greetd
         - greetd-selinux
@@ -70,6 +72,7 @@ modules:
         - mpv
         - calibre
         - syncthing
+        - matugen
         - mullvad-vpn
 
     # remove:
