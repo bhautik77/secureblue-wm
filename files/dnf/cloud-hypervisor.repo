@@ -1,0 +1,14 @@
+# cloud hypervisor from Open Build Service packaging repo
+[home_cloud-hypervisor]
+name=Cloud Hypervisor (Fedora Rawhide)
+baseurl=https://download.opensuse.org/repositories/home:/cloud-hypervisor/Fedora_Rawhide/
+type=rpm
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://download.opensuse.org/repositories/home:/cloud-hypervisor/Fedora_Rawhide/repodata/repomd.xml.key
+enabled=1
+enabled_metadata=1
+metadata_expire=4h
+skip_if_unavailable=False
+includepkgs=cloud-hypervisor edk2-cloud-hypervisor rust-hypervisor-firmware-bin kernel-cloud-hypervisor-guest
+priority=200

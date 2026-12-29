@@ -1,0 +1,14 @@
+# mullvad repo
+[mullvad]
+name=Mullvad Repo
+baseurl=https://repository.mullvad.net/rpm/stable/$basearch
+type=rpm
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://repository.mullvad.net/rpm/mullvad-keyring.asc
+enabled=1
+enabled_metadata=1
+metadata_expire=4h
+skip_if_unavailable=False
+includepkgs=mullvad-vpn mullvad-browser mullvad-browser-alpha
+priority=200

@@ -26,7 +26,11 @@ modules:
       cleanup: true
       files:
         # mullvad vpn repo
-        - https://repository.mullvad.net/rpm/stable/mullvad.repo
+        # - https://repository.mullvad.net/rpm/stable/mullvad.repo
+        - mullvad.repo
+        
+        # Open Build Service packaging repo for cloud hypervisor
+        # - cloud-hypervisor.repo
         
         # files/dnf/terra.repo. Fyra Labs' Terra, restricted with
         # `includepkgs=` so it cannot shadow anything Fedora ships -- see the
@@ -62,8 +66,6 @@ modules:
         - yt-dlp
         - ripgrep
         - qpwgraph
-        - umbriel
-        - xdg-desktop-portal-umbriel
         - noctalia
         - ddcutil
         - greetd
@@ -73,8 +75,21 @@ modules:
         - calibre
         - syncthing
         - matugen
-        - mullvad-vpn
+        - firecracker
+        - libkrun
+        
+        # terra repo
+        - umbriel
+        - xdg-desktop-portal-umbriel
+        - cloud-hypervisor
+        - cloud-hypervisor-doc
+        - edk2-cloud-hypervisor
+        - rust-hypervisor-firmware
 
+        # mullvad repo
+        - mullvad-browser
+        - mullvad-vpn
+        
     # remove:
       # packages:
         # example: removing firefox (in favor of the flatpak)

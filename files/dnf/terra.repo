@@ -30,7 +30,7 @@
 # it is not left behind as a trusted package source for runtime
 # `rpm-ostree install`.
 [terra]
-name=Terra 45
+name=Terra Fedora 45
 baseurl=https://repos.fyralabs.com/terra45
 type=rpm
 gpgcheck=1
@@ -40,5 +40,5 @@ enabled=1
 enabled_metadata=1
 metadata_expire=4h
 skip_if_unavailable=False
-includepkgs=noctalia-greeter umbriel xdg-desktop-portal-umbriel
+includepkgs=noctalia-greeter umbriel xdg-desktop-portal-umbriel cloud-hypervisor cloud-hypervisor-doc edk2-cloud-hypervisor rust-hypervisor-firmware
 priority=200
