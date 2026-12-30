@@ -53,13 +53,13 @@ modules:
       # dependency of umbriel-nightly; both compositor configs switch X11 off.
       install-weak-deps: false
       packages:
+        - fish
         - vifm
         - nnn
         - btop
         - nvtop
         - radeontop
         - lazygit
-        - android-tools
         - btrfs-assistant
         - smartmontools
         - smartmontools-selinux
@@ -77,13 +77,15 @@ modules:
         - matugen
         - firecracker
         - libkrun
+        - krunvm
+        - muvm
         
         # terra repo
         - umbriel
         - xdg-desktop-portal-umbriel
         - cloud-hypervisor
         - cloud-hypervisor-doc
-        - edk2-cloud-hypervisor
+        - edk2-cloud-hypervisor-bin
         - rust-hypervisor-firmware
 
         # mullvad repo
