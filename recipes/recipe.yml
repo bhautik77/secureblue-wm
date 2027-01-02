@@ -82,7 +82,7 @@ modules:
         - calibre
         - syncthing
         - matugen
-        - kdeconnect
+        - kde-connect
         
         # vmm
         - firecracker
