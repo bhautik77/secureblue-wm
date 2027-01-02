@@ -53,28 +53,38 @@ modules:
       # dependency of umbriel-nightly; both compositor configs switch X11 off.
       install-weak-deps: false
       packages:
+        # terminal
         - fish
         - vifm
         - nnn
         - btop
         - nvtop
         - radeontop
+        - ripgrep
         - lazygit
+        
+        # system utility
+        - ddcutil
         - btrfs-assistant
         - smartmontools
         - smartmontools-selinux
-        - yt-dlp
-        - ripgrep
-        - qpwgraph
+        - gparted
+        
+        # desktop
         - noctalia
-        - ddcutil
         - greetd
         - greetd-selinux
         - tuigreet
+        
+        # general
+        - yt-dlp
         - mpv
         - calibre
         - syncthing
         - matugen
+        - kdeconnect
+        
+        # vmm
         - firecracker
         - libkrun
         - krunvm
@@ -82,6 +92,7 @@ modules:
         
         # terra repo
         - umbriel
+        - zed
         - xdg-desktop-portal-umbriel
         - cloud-hypervisor
         - cloud-hypervisor-doc
@@ -89,8 +100,8 @@ modules:
         - rust-hypervisor-firmware
 
         # mullvad repo
-        - mullvad-browser
         - mullvad-vpn
+        - mullvad-browser
         
     # remove:
       # packages:
@@ -104,7 +115,6 @@ modules:
       - notify: true # Send notification after install/uninstall is finished (true/false)
       - scope: user # Also add Flathub user repo
         install:
-          - org.mozilla.firefox
           - io.gitlab.librewolf-community
           - io.github.forkgram.tdesktop
           - org.libreoffice.LibreOffice
@@ -116,6 +126,9 @@ modules:
           - org.kde.kolourpaint
           - com.github.qarmin.czkawka
           - io.github.Qalculate.qalculate-qt
+          - org.rncbc.qpwgraph
+          - org.torproject.torbrowser-launcher
+          - com.brave.Browser
 
   - type: fonts
     fonts:
